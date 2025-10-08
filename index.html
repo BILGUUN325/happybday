@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎂 Онцгой өдөр</title>
+    <style>
+      body {
+        background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        font-family: "Poppins", sans-serif;
+        text-align: center;
+        color: #333;
+        overflow: hidden;
+        transition: background 1s ease;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+        margin-bottom: 25px;
+        animation: fadeIn 1s ease;
+      }
+
+      button {
+        background-color: #ff6f61;
+        color: #fff;
+        border: none;
+        padding: 12px 28px;
+        border-radius: 10px;
+        margin: 10px;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      button:hover {
+        background-color: #ff3b2e;
+        transform: scale(1.05);
+      }
+
+      #message {
+        margin-top: 20px;
+        font-size: 1.3rem;
+        opacity: 0;
+        white-space: pre-line;
+        line-height: 1.6;
+      }
+
+      .glow {
+        animation: glow 2s ease-in-out infinite alternate;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes glow {
+        from {
+          text-shadow: 0 0 5px #ffb6b9, 0 0 10px #ff6f91;
+        }
+        to {
+          text-shadow: 0 0 20px #ff6f91, 0 0 35px #ff3b2e;
+        }
+      }
+
+      .emoji {
+        position: absolute;
+        font-size: 2rem;
+        opacity: 0.9;
+        animation: floatUp 3.5s linear forwards;
+      }
+
+      @keyframes floatUp {
+        from {
+          transform: translateY(100vh) scale(1);
+          opacity: 1;
+        }
+        to {
+          transform: translateY(-10vh) scale(1.2);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="title">
+      🎂 Өнөөдөр таны хувьд ямар онцгой өдөр гэдгийг санаж байна уу?☺️🧏‍♀️
+    </h1>
+
+    <div id="buttons">
+      <button id="yesBtn">Тийм ээ</button>
+      <button id="noBtn">Үгүй</button>
+    </div>
+
+    <p id="message" class="glow"></p>
+
+    <script>
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      const message = document.getElementById("message");
+      const buttons = document.getElementById("buttons");
+      const title = document.getElementById("title");
+
+      const birthdayMessage = `Мэдээж тийм шүү дээ
+Төрсөн өдрийн мэнд! 🥳🎉☺️
+Ингээд нэг нас нэмлээ.
+Хамт яриад суух тэр бүх үеүд минь үнэхээр хөөрхөн дурсамж болж үлдсээн.
+Таниар их бахархсан шүү.
+Заа тэгээд ажлаа сайн хийгээд хичээлээ сайн хийгээд хүсэл мөрөөдөлдөө заавал хүрээрэй.
+Аа тийн биеэ сайн бодоорой.
+Өөртөө хүсдэг хамгийн сайхан бүхнээ танд ч бас хүсье!🌸✨`;
+
+      // Typing animation
+      function typeText(text, element, speed = 50) {
+        element.textContent = "";
+        let i = 0;
+        const interval = setInterval(() => {
+          element.textContent += text.charAt(i);
+          i++;
+          if (i >= text.length) clearInterval(interval);
+        }, speed);
+      }
+
+      // Emoji floating animation
+      function spawnEmojis() {
+        const emojis = ["🎉", "🎂", "✨", "💖", "🌸", "💫", "🎈", "🫶"];
+        for (let i = 0; i < 25; i++) {
+          const emoji = document.createElement("div");
+          emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          emoji.classList.add("emoji");
+          emoji.style.left = Math.random() * 100 + "vw";
+          emoji.style.animationDuration = 2.5 + Math.random() * 2 + "s";
+          emoji.style.fontSize = 1.5 + Math.random() * 1.5 + "rem";
+          document.body.appendChild(emoji);
+          setTimeout(() => emoji.remove(), 3500);
+        }
+      }
+
+      yesBtn.addEventListener("click", () => {
+        buttons.style.display = "none";
+        title.textContent = "💌";
+        document.body.style.background =
+          "linear-gradient(135deg, #ff9a9e, #fad0c4)";
+        message.style.opacity = 1;
+        typeText(birthdayMessage, message, 45);
+        spawnEmojis(); // 🎈 EMOJIS!!
+        setInterval(spawnEmojis, 2000);
+      });
+
+      noBtn.addEventListener("click", () => {
+        buttons.style.display = "none";
+        message.textContent = "Та дахин бодоод үзээрэй 🤔";
+        message.style.opacity = 1;
+
+        setTimeout(() => {
+          message.style.opacity = 0;
+          setTimeout(() => {
+            message.textContent = "";
+            buttons.style.display = "block";
+            title.textContent =
+              "🎂 Өнөөдөр таны хувьд ямар онцгой өдөр гэдгийг санаж байна уу?☺️🧏‍♀️";
+            document.body.style.background =
+              "linear-gradient(135deg, #ffdde1, #ee9ca7)";
+          }, 800);
+        }, 5000);
+      });
+    </script>
+  </body>
+</html>
